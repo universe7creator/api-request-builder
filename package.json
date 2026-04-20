@@ -1,0 +1,14 @@
+{
+  "name": "api-request-builder",
+  "version": "1.0.0",
+  "description": "Build and test HTTP API requests with a clean, intuitive interface. Perfect for debugging REST APIs and webhook testing.",
+  "main": "api/process.js",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "vercel-build": "echo 'Build complete'"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

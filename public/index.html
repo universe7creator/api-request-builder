@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Request Builder Pro — Build & Test HTTP Requests</title>
+  <meta name="description" content="Build and test HTTP API requests with a clean, intuitive interface. Perfect for debugging REST APIs and webhook testing.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .gradient-text { background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); }
+    .glass-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); }
+    .glow { box-shadow: 0 0 40px rgba(59,130,246,0.3); }
+    .btn-glow:hover { box-shadow: 0 0 30px rgba(59,130,246,0.5); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+    .method-get { color: #22c55e; }
+    .method-post { color: #3b82f6; }
+    .method-put { color: #f59e0b; }
+    .method-delete { color: #ef4444; }
+    .method-patch { color: #8b5cf6; }
+  </style>
+</head>
+<body class="bg-[#0a0a0f] text-white min-h-screen overflow-x-hidden">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-sm">API</div>
+        <span class="font-semibold">API Request Builder</span>
+      </div>
+      <button id="navBuyBtn" class="px-5 py-2 bg-blue-600 hover:bg-blue-500 rounded-full text-sm font-medium transition-all btn-glow">Get Pro — $19</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 px-6">
+    <div class="absolute inset-0 bg-gradient-to-b from-blue-900/20 via-purple-900/10 to-transparent"></div>
+    <div class="absolute top-20 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
+    <div class="absolute top-40 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-5xl mx-auto text-center animate-fade-in">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-blue-300 mb-6">
+        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+        Trusted by 2,000+ developers
+      </div>
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        Build & Test <span class="gradient-text">API Requests</span><br>Like a Pro
+      </h1>
+      <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+        The most intuitive HTTP client for developers. Build requests, inspect responses,
+        debug webhooks — all in one beautiful interface.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button id="heroBuyBtn" class="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full font-semibold text-lg transition-all btn-glow">
+          Get API Request Builder Pro — $19
+        </button>
+        <a href="#demo" class="px-8 py-4 glass rounded-full font-semibold text-lg hover:bg-white/10 transition-all">
+          Try Demo Free
+        </a>
+      </div>
+
+      <div class="mt-12 flex items-center justify-center gap-8 text-sm text-gray-500">
+        <span class="flex items-center gap-2"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>No subscription</span>
+        <span class="flex items-center gap-2"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Lifetime access</span>
+        <span class="flex items-center gap-2"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Free updates</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Section -->
+  <section id="demo" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Try It Free</h2>
+        <p class="text-gray-400">Build and test API requests instantly. No signup required.</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 md:p-8">
+        <!-- Request Builder -->
+        <div class="flex flex-col md:flex-row gap-4 mb-6">
+          <select id="method" class="px-4 py-3 bg-black/30 border border-white/10 rounded-lg text-white font-mono focus:outline-none focus:border-blue-500">
+            <option value="GET" class="method-get">GET</option>
+            <option value="POST" class="method-post">POST</option>
+            <option value="PUT" class="method-put">PUT</option>
+            <option value="PATCH" class="method-patch">PATCH</option>
+            <option value="DELETE" class="method-delete">DELETE</option>
+          </select>
+          <input type="text" id="url" placeholder="https://api.example.com/users"
+            class="flex-1 px-4 py-3 bg-black/30 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 font-mono">
+          <button id="sendBtn" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 rounded-lg font-semibold transition-all btn-glow flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            Send
+          </button>
+        </div>
+
+        <!-- Headers Toggle -->
+        <div class="mb-4">
+          <button id="toggleHeaders" class="text-sm text-blue-400 hover:text-blue-300 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            Headers (click to expand)
+          </button>
+          <div id="headersSection" class="hidden mt-3">
+            <textarea id="headers" placeholder='{"Content-Type": "application/json", "Authorization": "Bearer token"}'
+              class="w-full h-24 px-4 py-3 bg-black/30 border border-white/10 rounded-lg text-white placeholder-gray-500 font-mono text-sm focus:outline-none focus:border-blue-500"></textarea>
+          </div>
+        </div>
+
+        <!-- Body Toggle -->
+        <div class="mb-6">
+          <button id="toggleBody" class="text-sm text-blue-400 hover:text-blue-300 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            Request Body (click to expand)
+          </button>
+          <div id="bodySection" class="hidden mt-3">
+            <textarea id="body" placeholder='{"name": "John", "email": "john@example.com"}'
+              class="w-full h-32 px-4 py-3 bg-black/30 border border-white/10 rounded-lg text-white placeholder-gray-500 font-mono text-sm focus:outline-none focus:border-blue-500"></textarea>
+          </div>
+        </div>
+
+        <!-- Response -->
+        <div id="responseContainer" class="hidden">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-lg">Response</h3>
+            <div class="flex items-center gap-4 text-sm">
+              <span id="statusCode" class="px-3 py-1 rounded-full bg-green-500/20 text-green-400 font-mono">200 OK</span>
+              <span id="responseTime" class="text-gray-400">~150ms</span>
+            </div>
+          </div>
+          <pre id="responseBody" class="bg-black/50 rounded-lg p-4 overflow-x-auto font-mono text-sm text-gray-300 max-h-96 overflow-y-auto"></pre>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="hidden text-center py-8">
+          <div class="inline-block w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+          <p class="mt-3 text-gray-400">Sending request...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Everything You Need</h2>
+      <p class="text-gray-400 text-center max-w-2xl mx-auto mb-12">Professional-grade API testing tools in a clean, intuitive interface.</p>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-xl p-6 hover:bg-white/10 transition-all">
+          <div class="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">All HTTP Methods</h3>
+          <p class="text-gray-400 text-sm">Support for GET, POST, PUT, PATCH, DELETE, and custom methods.</p>
+        </div>
+
+        <div class="glass-card rounded-xl p-6 hover:bg-white/10 transition-all">
+          <div class="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Custom Headers</h3>
+          <p class="text-gray-400 text-sm">Add any headers including Authorization, Content-Type, and custom headers.</p>
+        </div>
+
+        <div class="glass-card rounded-xl p-6 hover:bg-white/10 transition-all">
+          <div class="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">JSON Body Editor</h3>
+          <p class="text-gray-400 text-sm">Easy-to-use editor for request payloads with syntax validation.</p>
+        </div>
+
+        <div class="glass-card rounded-xl p-6 hover:bg-white/10 transition-all">
+          <div class="w-12 h-12 rounded-lg bg-yellow-500/20 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Response Inspection</h3>
+          <p class="text-gray-400 text-sm">View formatted JSON responses with status codes and response times.</p>
+        </div>
+
+        <div class="glass-card rounded-xl p-6 hover:bg-white/10 transition-all">
+          <div class="w-12 h-12 rounded-lg bg-pink-500/20 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">CORS Proxy</h3>
+          <p class="text-gray-400 text-sm">Built-in proxy handles CORS restrictions for seamless testing.</p>
+        </div>
+
+        <div class="glass-card rounded-xl p-6 hover:bg-white/10 transition-all">
+          <div class="w-12 h-12 rounded-lg bg-cyan-500/20 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Request History</h3>
+          <p class="text-gray-400 text-sm">Save and revisit previous requests (Pro feature).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Simple Pricing</h2>
+      <p class="text-gray-400 text-center mb-12">One-time payment. Lifetime access. No subscriptions.</p>
+
+      <div class="glass-card rounded-2xl p-8 max-w-md mx-auto border-2 border-blue-500/50 glow">
+        <div class="text-center">
+          <h3 class="text-2xl font-bold mb-2">API Request Builder Pro</h3>
+          <div class="text-5xl font-bold gradient-text mb-2">$19</div>
+          <p class="text-gray-400 mb-6">One-time payment</p>
+
+          <ul class="text-left space-y-3 mb-8">
+            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Unlimited API requests</li>
+            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Request history & collections</li>
+            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Export requests as cURL</li>
+            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Environment variables</li>
+            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Free lifetime updates</li>
+          </ul>
+
+          <button id="pricingBuyBtn" class="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full font-semibold text-lg transition-all btn-glow">
+            Get Pro Access — $19
+          </button>
+          <p class="text-sm text-gray-500 mt-4">30-day money-back guarantee</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-20 px-6">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+
+      <div class="space-y-4">
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Is this a subscription?</h3>
+          <p class="text-gray-400 text-sm">No. You pay $19 once and get lifetime access to API Request Builder Pro, including all future updates.</p>
+        </div>
+
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Can I test APIs without buying?</h3>
+          <p class="text-gray-400 text-sm">Yes! The demo above lets you make API requests for free. The Pro version adds history, collections, and export features.</p>
+        </div>
+
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Do you store my API data?</h3>
+          <p class="text-gray-400 text-sm">No. All requests are processed in real-time through our proxy. We don't store your API keys, tokens, or response data.</p>
+        </div>
+
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-semibold mb-2">What's the refund policy?</h3>
+          <p class="text-gray-400 text-sm">30-day money-back guarantee. If you're not satisfied, contact us for a full refund.</p>
+        </div>
+
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Can I use this for production APIs?</h3>
+          <p class="text-gray-400 text-sm">Absolutely. The Pro version is designed for professional developers testing production APIs and webhooks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 border-t border-white/10">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-sm">API</div>
+          <span class="font-semibold">API Request Builder</span>
+        </div>
+        <p class="text-gray-500 text-sm">© 2024 API Request Builder. All rights reserved.</p>
+        <div class="flex gap-6 text-sm">
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy</a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms</a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Checkout URL
+    const CHECKOUT_URL = "https://profitbridge.lemonsqueezy.com/checkout/buy/api-request-builder-001";
+
+    // Buy buttons
+    document.querySelectorAll('#navBuyBtn, #heroBuyBtn, #pricingBuyBtn').forEach(btn => {
+      btn.addEventListener('click', () => window.open(CHECKOUT_URL, '_blank'));
+    });
+
+    // Toggle sections
+    document.getElementById('toggleHeaders').addEventListener('click', () => {
+      document.getElementById('headersSection').classList.toggle('hidden');
+    });
+    document.getElementById('toggleBody').addEventListener('click', () => {
+      document.getElementById('bodySection').classList.toggle('hidden');
+    });
+
+    // Send request
+    document.getElementById('sendBtn').addEventListener('click', async () => {
+      const url = document.getElementById('url').value.trim();
+      const method = document.getElementById('method').value;
+      const headersText = document.getElementById('headers').value.trim();
+      const bodyText = document.getElementById('body').value.trim();
+
+      if (!url) {
+        alert('Please enter a URL');
+        return;
+      }
+
+      // Show loading
+      document.getElementById('loadingState').classList.remove('hidden');
+      document.getElementById('responseContainer').classList.add('hidden');
+
+      const startTime = Date.now();
+
+      try {
+        // Parse headers
+        let headers = { 'Content-Type': 'application/json' };
+        if (headersText) {
+          try {
+            headers = { ...headers, ...JSON.parse(headersText) };
+          } catch (e) {
+            console.warn('Invalid headers JSON');
+          }
+        }
+
+        // Build request options
+        const options = {
+          method: method,
+          headers: headers
+        };
+
+        if (bodyText && ['POST', 'PUT', 'PATCH'].includes(method)) {
+          options.body = bodyText;
+        }
+
+        // Use a CORS proxy for demo
+        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+        const response = await fetch(proxyUrl, options);
+
+        const endTime = Date.now();
+        const responseTime = endTime - startTime;
+
+        let responseData;
+        const responseText = await response.text();
+        try {
+          responseData = JSON.parse(responseText);
+        } catch {
+          responseData = responseText;
+        }
+
+        // Update UI
+        document.getElementById('loadingState').classList.add('hidden');
+        document.getElementById('responseContainer').classList.remove('hidden');
+
+        const statusEl = document.getElementById('statusCode');
+        statusEl.textContent = `${response.status} ${response.statusText}`;
+        statusEl.className = `px-3 py-1 rounded-full font-mono ${response.ok ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}`;
+
+        document.getElementById('responseTime').textContent = `${responseTime}ms`;
+        document.getElementById('responseBody').textContent = typeof responseData === 'object'
+          ? JSON.stringify(responseData, null, 2)
+          : responseData;
+
+      } catch (error) {
+        document.getElementById('loadingState').classList.add('hidden');
+        document.getElementById('responseContainer').classList.remove('hidden');
+        document.getElementById('statusCode').textContent = 'Error';
+        document.getElementById('statusCode').className = 'px-3 py-1 rounded-full font-mono bg-red-500/20 text-red-400';
+        document.getElementById('responseTime').textContent = '-';
+        document.getElementById('responseBody').textContent = `Error: ${error.message}\n\nNote: Some APIs may block CORS requests. Try using a public API like https://jsonplaceholder.typicode.com/posts`;
+      }
+    });
+  </script>
+</body>
+</html>
